@@ -1,0 +1,10 @@
+{
+  "name": "iPTI - PTICare Employee Benefit",
+  "description": "Cổng thông tin cấp đơn và quản lý bảo hiểm sức khỏe doanh nghiệp PTICare dành cho cán bộ kinh doanh (CA), đại lý (ICA) và cộng tác viên (CR) của PTI.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
