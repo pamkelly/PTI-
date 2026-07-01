@@ -704,6 +704,7 @@ export default function IssuanceWizard({ user, onBackToHome, initialProductId }:
 
   // Employees & Health screening state
   const [employees, setEmployees] = useState<EmployeeInsured[]>(INITIAL_EMPLOYEES);
+  const [showEmployeeList, setShowEmployeeList] = useState(false);
   const [openEmployeeId, setOpenEmployeeId] = useState<string | null>('EMP003'); // open one initially
   
   // Add Employee Form State
@@ -897,6 +898,7 @@ export default function IssuanceWizard({ user, onBackToHome, initialProductId }:
     setNewEmpDob('');
     setNewEmpIdNum('');
     setOpenEmployeeId(newEmp.id);
+    setShowEmployeeList(true);
   };
 
   const handleRemoveEmployee = (id: string, pkgId: 'dong' | 'bac' | 'vang' | 'kimcuong') => {
@@ -1713,25 +1715,6 @@ export default function IssuanceWizard({ user, onBackToHome, initialProductId }:
                 <div className="pt-2 border-t border-slate-100/40 space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <h4 className="text-sm font-extrabold text-slate-800 font-display">Thông tin cá nhân</h4>
-                    
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold text-slate-600">
-                        Người được bảo hiểm đầu tiên là bên mua bảo hiểm
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setIsFirstInsuredBuyer(!isFirstInsuredBuyer)}
-                        className={`w-9 h-5 rounded-full p-0.5 transition-colors focus:outline-none cursor-pointer ${
-                          isFirstInsuredBuyer ? 'bg-emerald-600' : 'bg-slate-300'
-                        }`}
-                      >
-                        <div
-                          className={`w-4 h-4 rounded-full bg-white shadow-xs transform transition-transform ${
-                            isFirstInsuredBuyer ? 'translate-x-4' : 'translate-x-0'
-                          }`}
-                        />
-                      </button>
-                    </div>
                   </div>
 
                   {/* Upload Boxes Container */}
@@ -1996,7 +1979,8 @@ export default function IssuanceWizard({ user, onBackToHome, initialProductId }:
               </form>
 
               {/* Scrollable list of employees with direct inline questionnaire */}
-              <div className="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
+              {showEmployeeList && (
+                <div className="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
                 {employees.map((emp) => {
                   const isExpanded = openEmployeeId === emp.id;
                   const pkg = packages.find(p => p.id === emp.packageId) || packages[0];
@@ -2225,7 +2209,8 @@ export default function IssuanceWizard({ user, onBackToHome, initialProductId }:
                     </div>
                   );
                 })}
-              </div>
+                </div>
+              )}
             </div>
 
           </div>
